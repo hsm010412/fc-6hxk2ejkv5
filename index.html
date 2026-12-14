@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>우리 가족 달력 2027</title>
+<meta name="claude:search" content="2027년 가족 공유 달력 앱. 월별 달력 칸 안에 공휴일, 가족 생일, 기일을 색깔 표시와 이름으로 바로 보여주고, 다가오는 일정의 D-day와 월별 일정 목록을 볼 수 있다. 빨간 헤더의 휴대폰 앱 같은 캘린더 화면으로, 옆으로 밀어 달을 넘긴다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ee,#141214);--card:light-dark(#fff,#211d20);--ink:light-dark(#1d1a1c,#f2eeee);--mute:light-dark(#6d6569,#a89fa3);--line:light-dark(#e6e0dc,#363035);
+--top:light-dark(#e5402f,#8f2219);
+--h:light-dark(#e5402f,#ff6b5b);--b:light-dark(#e09a00,#ffc23d);--j:light-dark(#4b4fa8,#9da2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.w{max-width:900px;margin:0 auto;padding:0 16px}
+header{background:var(--top);color:#fff;padding:22px 0 64px}
+h1{font:400 clamp(32px,8vw,44px)/1.05 Jua,sans-serif;margin:0}
+.next{background:var(--card);border-radius:18px;margin-top:-48px;padding:16px 18px;box-shadow:0 8px 24px #0002;display:flex;gap:14px;align-items:center}
+.dday{font:400 34px/1 Jua,sans-serif;flex:none;color:var(--c)}
+.next>span:nth-child(2){flex:1;word-break:keep-all}
+.td{flex:none;text-align:center;background:var(--bg);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;align-items:center}
+.td em{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--h);border-radius:99px;padding:1px 8px}
+.td strong{font:400 20px/1.2 Jua,sans-serif;white-space:nowrap;margin-top:4px}
+.td i{font-style:normal;font-size:13px;color:var(--mute)}
+@media(max-width:420px){.next{gap:10px;padding:14px 12px}.dday{font-size:28px}.td{padding:6px 8px}.td strong{font-size:17px}}
+.next b{display:block;font-size:18px}.next small{color:var(--mute);font-size:14px;display:block}
+.lg{display:flex;gap:18px;flex-wrap:wrap;margin:20px 4px 12px;font-size:15px;font-weight:600}
+.lg>span{display:flex;align-items:center;gap:7px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.ms{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.ms::-webkit-scrollbar{display:none}
+.ms button{flex:none;border:0;background:var(--card);border-radius:12px;min-width:52px;height:44px;font-weight:700;font-size:15px;color:var(--mute)}
+.ms button[aria-current=true]{background:var(--top);color:#fff}
+.cal{background:var(--card);border-radius:18px;padding:12px}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:0 2px 6px}
+.mh h2{font:400 28px/1 Jua,sans-serif;margin:0}
+.mh h2 span{font-size:17px;color:var(--mute);margin-right:6px}
+.nav{border:0;background:var(--top);color:#fff;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px #e5402f40}
+.nav:active{transform:scale(.92)}
+.nav svg{width:26px;height:26px}
+.hint{font-size:15px;font-weight:600;color:var(--mute);margin:20px 4px 12px}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wd{font-size:13px;font-weight:700;color:var(--mute);padding:8px 0;text-align:center}
+.wd:first-child,.sun .n,.hol .n{color:var(--h)}.wd:last-child,.sat .n{color:var(--j)}
+.d,.e0{min-height:92px;border-top:1px solid var(--line);padding:4px 2px 6px}
+.d .n{font-weight:700;font-size:15px;display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%}
+.d.today .n{background:var(--ink);color:var(--bg)}
+.ev{display:block;font-size:13px;line-height:1.25;border-radius:5px;padding:2px 4px;margin-top:3px;font-weight:600;color:#fff;background:var(--c);word-break:keep-all;overflow-wrap:anywhere}
+.ev.b{color:#2a1d00}
+h3{font-size:15px;color:var(--mute);margin:24px 4px 8px;font-weight:600}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.db{flex:none;width:5px;align-self:stretch;border-radius:3px;background:var(--c)}
+li .t{font-size:16px;font-weight:700;display:block}li .m{color:var(--mute);font-size:14px;word-break:keep-all}
+li .dd{margin-left:auto;flex:none;font-weight:800;font-size:13px;color:var(--mute);background:var(--bg);border-radius:99px;padding:4px 10px}
+.none{color:var(--mute);font-size:15px;padding:8px 4px}
+footer{height:40px}
+@media(max-width:600px){.cal{padding:8px 4px}.ev{padding:2px 2px;letter-spacing:-.5px}.d,.e0{min-height:80px}.nav{width:48px;height:48px}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>우리 가족 달력 2027</h1></div></header>
+<div class="w"><div class="next" id="next"></div></div>
+<main class="w">
+<p class="hint">달력을 옆으로 밀면 다른 달로 넘어가요</p>
+<nav class="ms" id="ms" aria-label="월 선택"></nav>
+<section class="cal" id="cal">
+<div class="mh"><button class="nav" id="prev" aria-label="이전 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="mt"></h2><button class="nav" id="nxt" aria-label="다음 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="g" id="grid"></div>
+</section>
+<h3 id="mlt"></h3>
+<ul id="ml"></ul>
+</main>
+<footer></footer>
+<script>
+{
+const K={h:{n:'공휴일',c:'var(--h)'},b:{n:'생일',c:'var(--b)'},j:{n:'기일',c:'var(--j)'}};
+const E=[
+['2026-12-02','증조할머니 기일','j','음력 10월 24일'],
+['2026-12-23','첫째 형 생일','b'],
+['2026-12-24','둘째 형 생일','b'],
+['2026-12-25','성탄절','h'],
+['2027-01-01','신정','h'],
+['2027-02-02','고조할머니 기일','j','음력 12월 26일'],
+['2027-02-06','설날 연휴','h'],['2027-02-07','설날','h'],['2027-02-08','설날 연휴','h'],['2027-02-09','대체공휴일 (설날)','h'],
+['2027-03-01','삼일절','h'],
+['2027-03-04','증조할아버지 기일','j','음력 1월 26일'],
+['2027-03-09','아빠 생신','b','음력 2월 2일'],
+['2027-04-07','윤찬이 생일','b'],
+['2027-04-12','쌍둥이 생일','b'],
+['2027-05-01','노동절','h'],['2027-05-03','대체공휴일 (노동절)','h'],
+['2027-05-05','어린이날','h'],
+['2027-05-07','첫째 형수님 생일','b'],
+['2027-05-13','부처님오신날','h'],
+['2027-06-06','현충일','h'],
+['2027-06-26','할아버지 기일','j','음력 5월 22일'],
+['2027-07-17','제헌절','h'],['2027-07-19','대체공휴일 (제헌절)','h'],
+['2027-08-15','광복절','h'],['2027-08-16','대체공휴일 (광복절)','h'],
+['2027-09-01','고조할아버지 기일','j','음력 8월 1일'],
+['2027-09-14','추석 연휴','h'],['2027-09-15','추석','h'],['2027-09-16','추석 연휴','h'],
+['2027-09-20','엄마 생신','b','음력 8월 20일'],
+['2027-10-03','개천절','h'],['2027-10-04','대체공휴일 (개천절)','h'],
+['2027-10-09','한글날','h'],['2027-10-11','대체공휴일 (한글날)','h'],
+['2027-11-07','할머니 기일','j','음력 10월 10일'],
+['2027-11-09','둘째 형수님 생일','b'],
+['2027-11-21','증조할머니 기일','j','음력 10월 24일'],
+['2027-12-23','첫째 형 생일','b'],
+['2027-12-24','둘째 형 생일','b'],
+['2027-12-25','성탄절','h'],['2027-12-27','대체공휴일 (성탄절)','h']
+].map(([s,t,k,m])=>{const[y,mo,d]=s.split('-').map(Number);return{dt:new Date(y,mo-1,d),t,k,m:m||''}});
+const WD=['일','월','화','수','목','금','토'];
+const now=new Date();const T=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const N=13,ym=i=>i===0?[2026,11]:[2027,i-1];
+let M=T.getFullYear()===2027?T.getMonth()+1:0;
+const $=id=>document.getElementById(id);
+const same=(a,b)=>a.getTime()===b.getTime();
+const fmt=d=>`${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`;
+const dd=d=>{const n=Math.round((d-T)/864e5);return n===0?'오늘':n>0?'D-'+n:'지남'};
+const short=t=>t.replace(/^대체공휴일.*$/,'대체휴일');
+$('ms').innerHTML=Array.from({length:N},(_,i)=>`<button data-m="${i}">${i===0?'26년 12월':i+'월'}</button>`).join('');
+const n=E.find(e=>e.dt>=T);
+const td=`<span class="td"><em>오늘 날짜</em><strong>${T.getMonth()+1}월 ${T.getDate()}일</strong><i>${WD[T.getDay()]}요일</i></span>`;
+$('next').innerHTML=(n?`<span class="dday" style="--c:${K[n.k].c}">${dd(n.dt)}</span><span><small>다가오는 일정</small><b>${n.t}</b><small>${fmt(n.dt)}</small>${n.m?`<small>${n.m}</small>`:''}</span>`:'<span><b>2027년 일정이 모두 지났어요</b></span>')+td;
+function render(){
+const [Y,Mo]=ym(M);
+$('mt').innerHTML=`<span>${Y}</span>${Mo+1}월`;
+for(const b of $('ms').children)b.setAttribute('aria-current',+b.dataset.m===M);
+const ab=$('ms').children[M];$('ms').scrollTo({left:ab.offsetLeft-$('ms').clientWidth/2+ab.offsetWidth/2,behavior:'smooth'});
+const first=new Date(Y,Mo,1).getDay(),days=new Date(Y,Mo+1,0).getDate();
+let h=WD.map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="e0"></div>'.repeat(first);
+for(let d=1;d<=days;d++){const dt=new Date(Y,Mo,d),ev=E.filter(e=>same(e.dt,dt)),hol=ev.some(e=>e.k==='h'),w=dt.getDay();
+h+=`<div class="d${w===0?' sun':''}${w===6?' sat':''}${hol?' hol':''}${same(dt,T)?' today':''}"><span class="n">${d}</span>${ev.map(e=>`<span class="ev ${e.k}" style="--c:${K[e.k].c}">${short(e.t)}</span>`).join('')}</div>`}
+$('grid').innerHTML=h;
+const ml=E.filter(e=>e.dt.getFullYear()===Y&&e.dt.getMonth()===Mo);
+$('mlt').textContent=`${Y===2026?'2026년 ':''}${Mo+1}월 일정 ${ml.length}개`;
+$('ml').innerHTML=ml.length?ml.map(e=>`<li><span class="db" style="--c:${K[e.k].c}"></span><span><span class="t">${e.t}</span><span class="m">${fmt(e.dt)}${e.m?' · '+e.m:''}</span></span><span class="dd">${dd(e.dt)}</span></li>`).join(''):'<p class="none">이번 달은 일정이 없어요.</p>';
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go=s=>{M=(M+s+N)%N;render();if(!still&&$('grid').animate)$('grid').animate([{opacity:0,transform:`translateX(${s*40}px)`},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'})};
+$('prev').onclick=()=>go(-1);
+$('nxt').onclick=()=>go(1);
+$('ms').onclick=e=>{const b=e.target.closest('button');if(b){M=+b.dataset.m;render()}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+let sx=null,sy=0;
+$('cal').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('cal').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)});
+render();
+}
+</script>
+</body>
+</html>
