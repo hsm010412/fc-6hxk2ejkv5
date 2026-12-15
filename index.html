@@ -150,14 +150,14 @@ const ml=E.filter(e=>e.dt.getFullYear()===Y&&e.dt.getMonth()===Mo);
 $('mlt').textContent=`${Y===2026?'2026년 ':''}${Mo+1}월 일정 ${ml.length}개`;
 $('ml').innerHTML=ml.length?ml.map(e=>`<li${past(e.dt)?' class="past"':''}><span class="db" style="--c:${K[e.k].c}"></span><span><span class="t">${e.t}</span><span class="m">${fmt(e.dt)}${e.m?' · '+e.m:''}</span></span>${past(e.dt)?CK:`<span class="dd">${dd(e.dt)}</span>`}</li>`).join(''):'<p class="none">이번 달은 일정이 없어요.</p>';
 }
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still=false;
 const flipTo=(m,s)=>{if(m===M)return;const g=$('grid');let f=null;
 if(!still&&g.animate){document.querySelectorAll('.flip').forEach(x=>x.remove());f=g.cloneNode(true);f.removeAttribute('id');f.classList.add('flip');g.parentNode.appendChild(f)}
 M=m;render();
-if(f){f.style.transformOrigin=s>0?'left center':'right center';
-const a=f.animate([{transform:'rotateY(0deg)',boxShadow:'0 0 0 #0000'},{transform:`rotateY(${s>0?-180:180}deg)`,boxShadow:`${s>0?-30:30}px 0 40px #0005`}],{duration:650,easing:'cubic-bezier(.45,.05,.35,1)'});
+if(f){const up=s>0;f.style.transformOrigin=up?'center top':'center bottom';
+const a=f.animate([{transform:'rotateX(0deg)',boxShadow:'0 0 0 #0000'},{transform:`rotateX(${up?90:-90}deg)`,boxShadow:`0 ${up?24:-24}px 40px #0004`,offset:.5},{transform:`rotateX(${up?180:-180}deg)`,boxShadow:'0 0 0 #0000'}],{duration:850,easing:'cubic-bezier(.4,0,.2,1)'});
 a.onfinish=a.oncancel=()=>f.remove();
-g.animate([{filter:'brightness(.85)'},{filter:'none'}],{duration:650,easing:'ease-out'})}};
+g.animate([{filter:'brightness(.85)'},{filter:'none'}],{duration:850,easing:'ease-out'})}};
 const go=s=>flipTo((M+s+N)%N,s);
 $('prev').onclick=()=>go(-1);
 $('nxt').onclick=()=>go(1);
