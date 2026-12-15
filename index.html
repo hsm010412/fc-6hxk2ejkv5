@@ -62,7 +62,9 @@ li .t{font-size:16px;font-weight:700;display:block}li .m{color:var(--mute);font-
 li .dd{margin-left:auto;flex:none;font-weight:800;font-size:13px;color:var(--mute);background:var(--bg);border-radius:99px;padding:4px 10px}
 .none{color:var(--mute);font-size:15px;padding:8px 4px}
 .pg{position:relative;perspective:1800px}
-.flip{position:absolute;top:0;left:0;right:0;background:var(--card);-webkit-backface-visibility:hidden;backface-visibility:hidden;z-index:2;will-change:transform}
+.pg{perspective:none}
+.flip{position:absolute;top:0;left:0;right:0;z-index:2;will-change:transform;filter:drop-shadow(0 3px 5px #0003)}
+.flip>.g{background:var(--card)}
 .ev.past{opacity:.4}
 li.past{opacity:.6}
 .ck{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--mute);display:grid;place-items:center}
@@ -151,13 +153,40 @@ $('mlt').textContent=`${Y===2026?'2026년 ':''}${Mo+1}월 일정 ${ml.length}개
 $('ml').innerHTML=ml.length?ml.map(e=>`<li${past(e.dt)?' class="past"':''}><span class="db" style="--c:${K[e.k].c}"></span><span><span class="t">${e.t}</span><span class="m">${fmt(e.dt)}${e.m?' · '+e.m:''}</span></span>${past(e.dt)?CK:`<span class="dd">${dd(e.dt)}</span>`}</li>`).join(''):'<p class="none">이번 달은 일정이 없어요.</p>';
 }
 const still=false;
-const flipTo=(m,s)=>{if(m===M)return;const g=$('grid');let f=null;
-if(!still&&g.animate){document.querySelectorAll('.flip').forEach(x=>x.remove());f=g.cloneNode(true);f.removeAttribute('id');f.classList.add('flip');g.parentNode.appendChild(f)}
-M=m;render();
-if(f){const up=s>0;f.style.transformOrigin=up?'center top':'center bottom';
-const a=f.animate([{transform:'rotateX(0deg)',boxShadow:'0 0 0 #0000'},{transform:`rotateX(${up?90:-90}deg)`,boxShadow:`0 ${up?24:-24}px 40px #0004`,offset:.5},{transform:`rotateX(${up?180:-180}deg)`,boxShadow:'0 0 0 #0000'}],{duration:850,easing:'cubic-bezier(.4,0,.2,1)'});
+const poly=k=>'polygon('+Array.from({length:41},(_,i)=>`${i*2.5}% ${[3,9,1,7,4,10,2,8,5][i%9]*k}px`).join(',')+',100% 100%,0 100%)';
+const TEAR=poly(1),FLAT=poly(0);
+const page=()=>{const w=document.createElement('div'),c=$('grid').cloneNode(true);c.removeAttribute('id');w.className='flip';w.appendChild(c);$('grid').parentNode.appendChild(w);return w};
+/* 종이(w)는 움직이고, 안쪽(c)은 윗부분을 찢긴 모양으로 자름 */
+const tear=(w,fr,o)=>{w.firstChild.animate(fr.map(f=>({clipPath:f.c,offset:f.offset})),o);return w.animate(fr.map(f=>({transform:f.t,opacity:f.o,offset:f.offset})),o)};
+const flipTo=(m,s)=>{if(m===M)return;const g=$('grid');
+if(still||!g.animate){M=m;render();return}
+document.querySelectorAll('.flip').forEach(x=>x.remove());
+if(s>0){
+/* 다음 달: 지금 장이 위에서 찢겨 떨어져 내려감 */
+const f=page();M=m;render();const h=f.offsetHeight;
+f.style.transformOrigin='right top';
+const a=tear(f,[
+{t:'none',o:1,c:FLAT,offset:0},
+{t:'rotate(2.5deg)',o:1,c:TEAR,offset:.22},
+{t:'translate(-2%,4px) rotate(4deg)',o:1,c:TEAR,offset:.32},
+{t:`translate(-6%,${h*.9}px) rotate(12deg)`,o:0,c:TEAR,offset:1}],
+{duration:900,easing:'cubic-bezier(.5,0,.75,.4)'});
 a.onfinish=a.oncancel=()=>f.remove();
-g.animate([{filter:'brightness(.85)'},{filter:'none'}],{duration:850,easing:'ease-out'})}};
+g.animate([{opacity:.12},{opacity:.12,offset:.2},{opacity:1}],{duration:900,easing:'ease-in-out'});
+}else{
+/* 이전 달: 찢긴 장이 다시 올라와 붙음 */
+const u=page();u.style.zIndex=1;M=m;render();const f=page();const h=f.offsetHeight;
+f.style.transformOrigin='right top';
+const a=tear(f,[
+{t:`translate(-6%,${h*.9}px) rotate(12deg)`,o:0,c:TEAR,offset:0},
+{t:'translate(-2%,4px) rotate(4deg)',o:1,c:TEAR,offset:.68},
+{t:'rotate(1.5deg)',o:1,c:TEAR,offset:.82},
+{t:'none',o:1,c:FLAT,offset:1}],
+{duration:900,easing:'cubic-bezier(.25,.6,.5,1)'});
+u.animate([{opacity:1},{opacity:.12,offset:.8},{opacity:.12}],{duration:900,easing:'ease-in-out'});
+g.animate([{opacity:0},{opacity:0}],{duration:900});
+a.onfinish=a.oncancel=()=>{f.remove();u.remove()};
+}};
 const go=s=>flipTo((M+s+N)%N,s);
 $('prev').onclick=()=>go(-1);
 $('nxt').onclick=()=>go(1);
