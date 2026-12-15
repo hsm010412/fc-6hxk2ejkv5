@@ -157,7 +157,7 @@ const poly=k=>'polygon('+Array.from({length:41},(_,i)=>`${i*2.5}% ${[3,9,1,7,4,1
 const TEAR=poly(1),FLAT=poly(0);
 const page=()=>{const w=document.createElement('div'),c=$('grid').cloneNode(true);c.removeAttribute('id');w.className='flip';w.appendChild(c);$('grid').parentNode.appendChild(w);return w};
 /* 종이(w)는 움직이고, 안쪽(c)은 윗부분을 찢긴 모양으로 자름 */
-const tear=(w,fr,o)=>{w.firstChild.animate(fr.map(f=>({clipPath:f.c,offset:f.offset})),o);return w.animate(fr.map(f=>({transform:f.t,opacity:f.o,offset:f.offset})),o)};
+const tear=(w,fr,o)=>{const k=f=>({offset:f.offset,easing:f.e||'linear'});w.firstChild.animate(fr.map(f=>({clipPath:f.c,...k(f)})),o);return w.animate(fr.map(f=>({transform:f.t,opacity:f.o,...k(f)})),o)};
 const flipTo=(m,s)=>{if(m===M)return;const g=$('grid');
 if(still||!g.animate){M=m;render();return}
 document.querySelectorAll('.flip').forEach(x=>x.remove());
@@ -166,13 +166,13 @@ if(s>0){
 const f=page();M=m;render();const h=f.offsetHeight;
 f.style.transformOrigin='right top';
 const a=tear(f,[
-{t:'none',o:1,c:FLAT,offset:0},
-{t:'rotate(2.5deg)',o:1,c:TEAR,offset:.22},
-{t:'translate(-2%,4px) rotate(4deg)',o:1,c:TEAR,offset:.32},
+{t:'none',o:1,c:FLAT,offset:0,e:'ease-out'},
+{t:'rotate(3deg)',o:1,c:TEAR,offset:.12,e:'ease-in-out'},
+{t:'translate(-2%,6px) rotate(4.5deg)',o:1,c:TEAR,offset:.2,e:'cubic-bezier(.35,0,.65,.7)'},
 {t:`translate(-6%,${h*.9}px) rotate(12deg)`,o:0,c:TEAR,offset:1}],
-{duration:900,easing:'cubic-bezier(.5,0,.75,.4)'});
+{duration:650});
 a.onfinish=a.oncancel=()=>f.remove();
-g.animate([{opacity:.12},{opacity:.12,offset:.2},{opacity:1}],{duration:900,easing:'ease-in-out'});
+g.animate([{opacity:.12},{opacity:.12,offset:.12},{opacity:1}],{duration:650,easing:'ease-in-out'});
 }else{
 /* 이전 달: 찢긴 장이 다시 올라와 붙음 */
 const u=page();u.style.zIndex=1;M=m;render();const f=page();const h=f.offsetHeight;
@@ -182,9 +182,9 @@ const a=tear(f,[
 {t:'translate(-2%,4px) rotate(4deg)',o:1,c:TEAR,offset:.68},
 {t:'rotate(1.5deg)',o:1,c:TEAR,offset:.82},
 {t:'none',o:1,c:FLAT,offset:1}],
-{duration:900,easing:'cubic-bezier(.25,.6,.5,1)'});
-u.animate([{opacity:1},{opacity:.12,offset:.8},{opacity:.12}],{duration:900,easing:'ease-in-out'});
-g.animate([{opacity:0},{opacity:0}],{duration:900});
+{duration:700,easing:'cubic-bezier(.25,.6,.5,1)'});
+u.animate([{opacity:1},{opacity:.12,offset:.8},{opacity:.12}],{duration:700,easing:'ease-in-out'});
+g.animate([{opacity:0},{opacity:0}],{duration:700});
 a.onfinish=a.oncancel=()=>{f.remove();u.remove()};
 }};
 const go=s=>flipTo((M+s+N)%N,s);
