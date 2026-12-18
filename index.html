@@ -20,8 +20,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .w{max-width:900px;margin:0 auto;padding:0 16px}
-header{background:var(--top);color:#fff;padding:22px 0 64px}
-h1{font:400 clamp(32px,8vw,44px)/1.05 Jua,sans-serif;margin:0}
+header{background:var(--top);color:#fff;padding:24px 0 62px}
+h1{font:400 clamp(32px,8vw,44px)/1.05 Jua,sans-serif;margin:0;word-break:keep-all}
+header .w{display:flex;align-items:center;min-height:120px}header h1{max-width:calc(100% - 160px)}
+header{position:relative;overflow:hidden}header .w::after{content:"";position:absolute;bottom:-4px;right:16px;height:130px;aspect-ratio:600/541;background:url(sheep.png) center/contain no-repeat;filter:drop-shadow(0 6px 10px #0004);pointer-events:none}header .w{position:relative}header h1{text-shadow:0 2px 6px #9e1d12,0 0 2px #9e1d12}
+.next{position:relative}
 .next{background:var(--card);border-radius:18px;margin-top:-48px;padding:16px 18px;box-shadow:0 8px 24px #0002;display:flex;gap:14px;align-items:center}
 .dday{font:400 34px/1 Jua,sans-serif;flex:none;color:var(--c)}
 .next>span:nth-child(2){flex:1;word-break:keep-all}
